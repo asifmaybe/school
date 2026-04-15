@@ -1,0 +1,383 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#1D9E75;--accent-light:#E1F5EE;--accent-dark:#085041;
+  --sidebar-w:220px;
+}
+body,#app{font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--color-text-primary);background:var(--color-background-tertiary)}
+#app{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:20px 18px 16px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;flex-shrink:0}
+.logo-text{font-size:14px;font-weight:700;color:var(--color-text-primary);line-height:1.2}
+.logo-sub{font-size:11px;color:var(--color-text-secondary);font-weight:400}
+.nav-section{padding:14px 10px 6px}
+.nav-label{font-size:10px;font-weight:700;color:var(--color-text-tertiary);letter-spacing:.08em;text-transform:uppercase;padding:0 8px;margin-bottom:4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--border-radius-md);cursor:pointer;color:var(--color-text-secondary);font-size:13px;font-weight:500;transition:background .15s,color .15s;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item.active{background:#E1F5EE;color:#085041}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:#1D9E75;color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px}
+.sidebar-footer{margin-top:auto;padding:14px 10px;border-top:0.5px solid var(--color-border-tertiary)}
+.user-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);cursor:pointer}
+.user-row:hover{background:var(--color-background-secondary)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#085041;flex-shrink:0}
+.user-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.user-role{font-size:11px;color:var(--color-text-secondary)}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 24px;height:54px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.topbar-title{font-size:16px;font-weight:700;color:var(--color-text-primary)}
+.search-wrap{flex:1;max-width:360px;margin-left:auto;position:relative}
+.search-wrap input{width:100%;padding:7px 14px 7px 34px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:var(--color-background-secondary);font-family:'Hind Siliguri',sans-serif;font-size:13px;color:var(--color-text-primary);outline:none}
+.search-wrap input:focus{border-color:var(--color-border-primary)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary);font-size:13px}
+.topbar-btn{width:34px;height:34px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--color-text-secondary);transition:background .15s;font-size:15px}
+.topbar-btn:hover{background:var(--color-background-secondary)}
+.notif-dot{position:relative}
+.notif-dot::after{content:'';position:absolute;top:6px;right:7px;width:6px;height:6px;background:#E24B4A;border-radius:50%;border:1.5px solid var(--color-background-primary)}
+
+.content{padding:24px;overflow:auto;flex:1}
+.page{display:none}
+.page.active{display:block}
+
+.welcome-band{background:#1D9E75;border-radius:var(--border-radius-lg);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.welcome-text h2{font-size:18px;font-weight:700;color:#fff;margin-bottom:3px}
+.welcome-text p{font-size:13px;color:rgba(255,255,255,.75)}
+.welcome-badge{background:rgba(255,255,255,.2);color:#fff;padding:8px 16px;border-radius:var(--border-radius-md);font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.3)}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.kpi-label{font-size:11px;color:var(--color-text-secondary);font-weight:500;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.kpi-val{font-size:24px;font-weight:700;color:var(--color-text-primary);line-height:1}
+.kpi-sub{font-size:11px;color:var(--color-text-secondary);margin-top:5px}
+.kpi-up{color:#1D9E75;font-weight:600}
+.kpi-down{color:#E24B4A;font-weight:600}
+.kpi-icon{width:28px;height:28px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:14px}
+
+.grid-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.card-hd{padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+.card-hd h3{font-size:14px;font-weight:700;color:var(--color-text-primary)}
+.chip{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center}
+.chip-green{background:#E1F5EE;color:#085041}
+.chip-amber{background:#FAEEDA;color:#633806}
+.chip-red{background:#FCEBEB;color:#791F1F}
+.chip-blue{background:#E6F1FB;color:#0C447C}
+.chip-purple{background:#EEEDFE;color:#3C3489}
+
+.assign-list{list-style:none}
+.assign-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);transition:background .12s;cursor:default}
+.assign-item:last-child{border-bottom:none}
+.assign-item:hover{background:var(--color-background-secondary)}
+.ai-dot{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.ai-body{flex:1;min-width:0}
+.ai-title{font-size:13px;font-weight:600;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.ai-foot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ai-date{font-size:11px;color:var(--color-text-tertiary)}
+
+.exam-list{list-style:none}
+.exam-item{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.exam-item:last-child{border-bottom:none}
+.exam-date-box{width:40px;text-align:center;flex-shrink:0}
+.exam-day{font-size:18px;font-weight:700;color:#1D9E75;line-height:1}
+.exam-month{font-size:10px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase}
+.exam-body{flex:1}
+.exam-name{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.exam-class{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.exam-time{font-size:11px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap}
+
+.attend-section{margin-bottom:20px}
+.attend-controls{padding:12px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.a-sel,.a-inp{font-family:'Hind Siliguri',sans-serif;font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.attend-summary{margin-left:auto;display:flex;gap:8px}
+.summary-pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+
+.tbl-wrap{overflow-x:auto}
+table.data-tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.data-tbl th{padding:9px 14px;text-align:left;font-weight:600;font-size:11px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+table.data-tbl td{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
+table.data-tbl tr:last-child td{border-bottom:none}
+table.data-tbl tbody tr:hover td{background:var(--color-background-secondary)}
+.roll-num{font-weight:700;color:#185FA5}
+.status-p{font-weight:700;color:#1D9E75}
+.status-a{font-weight:700;color:#E24B4A}
+.status-l{font-weight:700;color:#BA7517}
+.action-btns{display:flex;gap:6px}
+.act-btn{padding:3px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-family:'Hind Siliguri',sans-serif;font-size:11px;cursor:pointer;color:var(--color-text-secondary);transition:background .12s}
+.act-btn:hover{background:var(--color-background-secondary)}
+
+.notice-page .n-list{list-style:none;padding:0}
+.n-item{display:flex;gap:14px;padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);transition:background .12s}
+.n-item:hover{background:var(--color-background-secondary)}
+.n-color{width:4px;border-radius:2px;flex-shrink:0;align-self:stretch}
+.n-body{flex:1}
+.n-title{font-size:14px;font-weight:700;color:var(--color-text-primary);margin-bottom:4px}
+.n-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.n-meta{display:flex;align-items:center;gap:10px;margin-top:8px}
+.n-date{font-size:11px;color:var(--color-text-tertiary)}
+
+.fab{position:fixed;bottom:24px;right:24px;background:#1D9E75;color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;font-weight:300;transition:background .15s}
+.fab:hover{background:#0F6E56}
+
+@media(max-width:700px){
+  .sidebar{display:none}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .grid-main{grid-template-columns:1fr}
+}
+</style>
+
+<div id="app">
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">বি</div>
+    <div><div class="logo-text">বিদ্যানিকেতন</div><div class="logo-sub">উচ্চ বিদ্যালয়</div></div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">মূল মেনু</div>
+    <button class="nav-item active" onclick="navigate('dashboard',this)">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/></svg></div>
+      ড্যাশবোর্ড
+    </button>
+    <button class="nav-item" onclick="navigate('assign',this)">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><line x1="5" y1="5" x2="11" y2="5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="5" y1="11" x2="8" y2="11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      অ্যাসাইনমেন্ট
+      <span class="nav-badge">১২</span>
+    </button>
+    <button class="nav-item" onclick="navigate('exams',this)">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.3"/><line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="1" x2="5" y2="4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="11" y1="1" x2="11" y2="4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      পরীক্ষার সময়সূচি
+    </button>
+    <button class="nav-item" onclick="navigate('attend',this)">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M1 14c0-3 2-5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 10l1.5 1.5L14 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      উপস্থিতি
+    </button>
+    <button class="nav-item" onclick="navigate('notice',this)">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 6A5 5 0 1 1 3 6v1L1 10h14l-2-3V6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><line x1="6.5" y1="13" x2="9.5" y2="13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      নোটিশ বোর্ড
+      <span class="nav-badge" style="background:#E24B4A">৩</span>
+    </button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">ব্যবস্থাপনা</div>
+    <button class="nav-item">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      শিক্ষার্থী তালিকা
+    </button>
+    <button class="nav-item">
+      <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/><line x1="5" y1="3" x2="5" y2="13" stroke="currentColor" stroke-width="1"/><line x1="10" y1="3" x2="10" y2="13" stroke="currentColor" stroke-width="1"/><line x1="1" y1="7" x2="15" y2="7" stroke="currentColor" stroke-width="1"/><line x1="1" y1="10" x2="15" y2="10" stroke="currentColor" stroke-width="1"/></svg></div>
+      ফলাফল শিট
+    </button>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">রা</div>
+      <div><div class="user-name">রহিমা আক্তার</div><div class="user-role">শ্রেণি শিক্ষক</div></div>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">ড্যাশবোর্ড</div>
+    <div class="search-wrap">
+      <span class="search-icon">&#9906;</span>
+      <input type="text" placeholder="অনুসন্ধান করুন...">
+    </div>
+    <div class="topbar-btn notif-dot">&#9776;</div>
+    <div class="topbar-btn">&#9881;</div>
+    <div class="avatar" style="width:34px;height:34px;font-size:13px;cursor:pointer">রা</div>
+  </header>
+
+  <div class="content">
+
+    <div id="page-dashboard" class="page active">
+      <div class="welcome-band">
+        <div class="welcome-text"><h2>আস্সালামু আলাইকুম, রহিমা আপা!</h2><p>আজ বুধবার, ১৫ এপ্রিল ২০২৫ — আপনার ক্লাস শুরু হবে সকাল ৮:০০টায়</p></div>
+        <div class="welcome-badge">অষ্টম 'ক' শ্রেণি</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">মোট শিক্ষার্থী <div class="kpi-icon" style="background:#E1F5EE">&#128101;</div></div>
+          <div class="kpi-val">৪২</div>
+          <div class="kpi-sub"><span class="kpi-up">+২</span> এই সেশনে</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">আজকের উপস্থিতি <div class="kpi-icon" style="background:#EAF3DE">&#10003;</div></div>
+          <div class="kpi-val">৩৮</div>
+          <div class="kpi-sub"><span class="kpi-up">৯০.৫%</span> উপস্থিত</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">সক্রিয় অ্যাসাইনমেন্ট <div class="kpi-icon" style="background:#FAEEDA">&#128196;</div></div>
+          <div class="kpi-val">১২</div>
+          <div class="kpi-sub"><span class="kpi-down">৩টি</span> মেয়াদ উত্তীর্ণ হচ্ছে</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">আসন্ন পরীক্ষা <div class="kpi-icon" style="background:#E6F1FB">&#128197;</div></div>
+          <div class="kpi-val">৫</div>
+          <div class="kpi-sub">পরবর্তী: <span style="color:#1D9E75;font-weight:600">২৪ এপ্রিল</span></div>
+        </div>
+      </div>
+      <div class="grid-main">
+        <div class="card">
+          <div class="card-hd"><h3>সাম্প্রতিক অ্যাসাইনমেন্ট</h3><span class="chip chip-green">১২টি সক্রিয়</span></div>
+          <ul class="assign-list">
+            <li class="assign-item">
+              <div class="ai-dot" style="background:#E6F1FB;color:#0C447C">গ</div>
+              <div class="ai-body">
+                <div class="ai-title">গণিত — বীজগাণিতিক রাশির সরলীকরণ</div>
+                <div class="ai-sub">অধ্যায় ৫, অনুশীলনী ৫.২, সমস্যা ১–২০</div>
+                <div class="ai-foot"><span class="ai-date">জমা: ২৫ এপ্রিল</span><span class="chip chip-blue" style="font-size:10px;padding:2px 8px">নিয়মিত</span></div>
+              </div>
+            </li>
+            <li class="assign-item">
+              <div class="ai-dot" style="background:#FCEBEB;color:#791F1F">ই</div>
+              <div class="ai-body">
+                <div class="ai-title">ইংরেজি রচনা — Technology in Education</div>
+                <div class="ai-sub">নূন্যতম ৪০০ শব্দ, যথাযথ অনুচ্ছেদ কাঠামো</div>
+                <div class="ai-foot"><span class="ai-date">জমা: ২০ এপ্রিল</span><span class="chip chip-red" style="font-size:10px;padding:2px 8px">জরুরি</span></div>
+              </div>
+            </li>
+            <li class="assign-item">
+              <div class="ai-dot" style="background:#EAF3DE;color:#27500A">বি</div>
+              <div class="ai-body">
+                <div class="ai-title">বিজ্ঞান — কোষ বিভাজনের সচিত্র চার্ট</div>
+                <div class="ai-sub">উদ্ভিদ ও প্রাণী কোষের তুলনামূলক চিত্র</div>
+                <div class="ai-foot"><span class="ai-date">জমা: ২৮ এপ্রিল</span><span class="chip chip-green" style="font-size:10px;padding:2px 8px">সময় আছে</span></div>
+              </div>
+            </li>
+            <li class="assign-item">
+              <div class="ai-dot" style="background:#E1F5EE;color:#085041">বা</div>
+              <div class="ai-body">
+                <div class="ai-title">বাংলা — "সোনার তরী" কবিতার বিশ্লেষণ</div>
+                <div class="ai-sub">রবীন্দ্রনাথ ঠাকুর, মূল ভাব ও বিষয়বস্তু (৩০০+ শব্দ)</div>
+                <div class="ai-foot"><span class="ai-date">জমা: ২২ এপ্রিল</span><span class="chip chip-amber" style="font-size:10px;padding:2px 8px">মনোযোগ দিন</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>আসন্ন পরীক্ষা</h3><span class="chip chip-blue">মে ২০২৫</span></div>
+          <ul class="exam-list">
+            <li class="exam-item"><div class="exam-date-box"><div class="exam-day">২৪</div><div class="exam-month">এপ্রিল</div></div><div class="exam-body"><div class="exam-name">বাংলা ১ম পত্র</div><div class="exam-class">দশম শ্রেণি · ১০০ নম্বর</div></div><div class="exam-time">সকাল ১০টা</div></li>
+            <li class="exam-item"><div class="exam-date-box"><div class="exam-day">২৬</div><div class="exam-month">এপ্রিল</div></div><div class="exam-body"><div class="exam-name">গণিত</div><div class="exam-class">নবম শ্রেণি · ১০০ নম্বর</div></div><div class="exam-time">সকাল ১০টা</div></li>
+            <li class="exam-item"><div class="exam-date-box"><div class="exam-day">২৮</div><div class="exam-month">এপ্রিল</div></div><div class="exam-body"><div class="exam-name">ইংরেজি ২য় পত্র</div><div class="exam-class">অষ্টম শ্রেণি · ১০০ নম্বর</div></div><div class="exam-time">সকাল ১০টা</div></li>
+            <li class="exam-item"><div class="exam-date-box"><div class="exam-day">০২</div><div class="exam-month">মে</div></div><div class="exam-body"><div class="exam-name">বিজ্ঞান</div><div class="exam-class">সপ্তম শ্রেণি · ৫০ নম্বর</div></div><div class="exam-time">দুপুর ২টা</div></li>
+            <li class="exam-item"><div class="exam-date-box"><div class="exam-day">০৮</div><div class="exam-month">মে</div></div><div class="exam-body"><div class="exam-name">বাংলাদেশ ও বিশ্বপরিচয়</div><div class="exam-class">দশম শ্রেণি · ১০০ নম্বর</div></div><div class="exam-time">সকাল ১০টা</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-assign" class="page">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:700;color:var(--color-text-primary)">সকল অ্যাসাইনমেন্ট</div>
+        <button style="background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);padding:8px 16px;font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:600;cursor:pointer">+ নতুন অ্যাসাইনমেন্ট</button>
+      </div>
+      <div class="card">
+        <div class="attend-controls">
+          <select class="a-sel"><option>সব শ্রেণি</option><option>ষষ্ঠ</option><option>সপ্তম</option><option>অষ্টম</option><option>নবম</option><option>দশম</option></select>
+          <select class="a-sel"><option>সব বিষয়</option><option>বাংলা</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>ইতিহাস</option></select>
+          <select class="a-sel"><option>সব অবস্থা</option><option>সক্রিয়</option><option>জরুরি</option><option>জমা দেওয়া হয়েছে</option></select>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>বিষয়</th><th>শ্রেণি</th><th>বিবরণ</th><th>জমার তারিখ</th><th>অবস্থা</th><th>কার্যক্রম</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600">ইংরেজি রচনা</td><td>নবম</td><td style="color:var(--color-text-secondary);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Technology in Education (৪০০+ শব্দ)</td><td><span class="chip chip-red" style="font-size:11px">২০ এপ্রিল</span></td><td><span class="chip chip-red">জরুরি</span></td><td><div class="action-btns"><button class="act-btn">সম্পাদনা</button><button class="act-btn">দেখুন</button></div></td></tr>
+              <tr><td style="font-weight:600">বাংলা কবিতা</td><td>ষষ্ঠ</td><td style="color:var(--color-text-secondary);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">সোনার তরী — বিশ্লেষণ (৩০০+ শব্দ)</td><td><span class="chip chip-amber" style="font-size:11px">২২ এপ্রিল</span></td><td><span class="chip chip-amber">মনোযোগ</span></td><td><div class="action-btns"><button class="act-btn">সম্পাদনা</button><button class="act-btn">দেখুন</button></div></td></tr>
+              <tr><td style="font-weight:600">গণিত অনুশীলনী</td><td>সপ্তম</td><td style="color:var(--color-text-secondary);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">অধ্যায় ৫.২, সমস্যা ১–২০</td><td><span class="chip chip-blue" style="font-size:11px">২৫ এপ্রিল</span></td><td><span class="chip chip-blue">নিয়মিত</span></td><td><div class="action-btns"><button class="act-btn">সম্পাদনা</button><button class="act-btn">দেখুন</button></div></td></tr>
+              <tr><td style="font-weight:600">বিজ্ঞান চার্ট</td><td>অষ্টম</td><td style="color:var(--color-text-secondary);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">কোষ বিভাজনের সচিত্র তুলনামূলক চিত্র</td><td><span class="chip chip-green" style="font-size:11px">২৮ এপ্রিল</span></td><td><span class="chip chip-green">সক্রিয়</span></td><td><div class="action-btns"><button class="act-btn">সম্পাদনা</button><button class="act-btn">দেখুন</button></div></td></tr>
+              <tr><td style="font-weight:600">ইতিহাস রচনা</td><td>দশম</td><td style="color:var(--color-text-secondary);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ভাষা আন্দোলন ১৯৫২ — কারণ ও তাৎপর্য</td><td><span class="chip chip-green" style="font-size:11px">৩০ এপ্রিল</span></td><td><span class="chip chip-green">সক্রিয়</span></td><td><div class="action-btns"><button class="act-btn">সম্পাদনা</button><button class="act-btn">দেখুন</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-exams" class="page">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:700">পরীক্ষার সময়সূচি</div>
+        <button style="background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);padding:8px 16px;font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:600;cursor:pointer">+ পরীক্ষা যোগ করুন</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>বিষয়</th><th>শ্রেণি</th><th>পরীক্ষার তারিখ</th><th>সময়</th><th>পূর্ণমান</th><th>কক্ষ নং</th><th>অবস্থা</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600">বাংলা ১ম পত্র</td><td>দশম</td><td><span class="chip chip-amber" style="font-size:11px">২৪ এপ্রিল ২০২৫</span></td><td>সকাল ১০:০০</td><td>১০০</td><td>কক্ষ-১০১</td><td><span class="chip chip-amber">আসন্ন</span></td></tr>
+              <tr><td style="font-weight:600">গণিত</td><td>নবম</td><td><span class="chip chip-blue" style="font-size:11px">২৬ এপ্রিল ২০২৫</span></td><td>সকাল ১০:০০</td><td>১০০</td><td>কক্ষ-২০৩</td><td><span class="chip chip-blue">নির্ধারিত</span></td></tr>
+              <tr><td style="font-weight:600">ইংরেজি ২য় পত্র</td><td>অষ্টম</td><td><span class="chip chip-blue" style="font-size:11px">২৮ এপ্রিল ২০২৫</span></td><td>সকাল ১০:০০</td><td>১০০</td><td>কক্ষ-১০২</td><td><span class="chip chip-blue">নির্ধারিত</span></td></tr>
+              <tr><td style="font-weight:600">বিজ্ঞান</td><td>সপ্তম</td><td><span class="chip chip-green" style="font-size:11px">০২ মে ২০২৫</span></td><td>দুপুর ২:০০</td><td>৫০</td><td>কক্ষ-৩০১</td><td><span class="chip chip-green">নির্ধারিত</span></td></tr>
+              <tr><td style="font-weight:600">সমাজ বিজ্ঞান</td><td>ষষ্ঠ</td><td><span class="chip chip-green" style="font-size:11px">০৫ মে ২০২৫</span></td><td>সকাল ১০:০০</td><td>৫০</td><td>কক্ষ-২০১</td><td><span class="chip chip-green">নির্ধারিত</span></td></tr>
+              <tr><td style="font-weight:600">বাংলাদেশ ও বিশ্বপরিচয়</td><td>দশম</td><td><span class="chip chip-green" style="font-size:11px">০৮ মে ২০২৫</span></td><td>সকাল ১০:০০</td><td>১০০</td><td>কক্ষ-১০১</td><td><span class="chip chip-green">নির্ধারিত</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-attend" class="page">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:700">উপস্থিতির তথ্য</div>
+      </div>
+      <div class="card attend-section" style="margin-bottom:0">
+        <div class="attend-controls">
+          <select class="a-sel"><option>অষ্টম শ্রেণি — 'ক' শাখা</option><option>নবম শ্রেণি — বিজ্ঞান</option><option>দশম শ্রেণি — বিজ্ঞান</option></select>
+          <input class="a-inp" type="date" value="2025-04-15">
+          <div class="attend-summary">
+            <span class="summary-pill" style="background:#E1F5EE;color:#085041">উপস্থিত: ৩৮</span>
+            <span class="summary-pill" style="background:#FCEBEB;color:#791F1F">অনুপস্থিত: ২</span>
+            <span class="summary-pill" style="background:#FAEEDA;color:#633806">দেরি: ২</span>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>রোল নং</th><th>নাম</th><th>লিঙ্গ</th><th>উপস্থিতি</th><th>মন্তব্য</th><th>পরিবর্তন করুন</th></tr></thead>
+            <tbody>
+              <tr><td class="roll-num">০১</td><td>আনিসা বেগম</td><td>ছাত্রী</td><td><span class="status-p">উপস্থিত ✓</span></td><td>—</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০২</td><td>মোহাম্মদ রাফিউল ইসলাম</td><td>ছাত্র</td><td><span class="status-p">উপস্থিত ✓</span></td><td>—</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৩</td><td>তাহমিনা আক্তার</td><td>ছাত্রী</td><td><span class="status-a">অনুপস্থিত ✗</span></td><td>অসুস্থ</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৪</td><td>শাহরিয়ার হোসেন</td><td>ছাত্র</td><td><span class="status-p">উপস্থিত ✓</span></td><td>—</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৫</td><td>নুসরাত জাহান</td><td>ছাত্রী</td><td><span class="status-l">দেরিতে আগমন !</span></td><td>১০ মিনিট দেরি</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৬</td><td>ফারহান রেজা</td><td>ছাত্র</td><td><span class="status-p">উপস্থিত ✓</span></td><td>—</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৭</td><td>সাদিয়া ইসলাম</td><td>ছাত্রী</td><td><span class="status-p">উপস্থিত ✓</span></td><td>—</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+              <tr><td class="roll-num">০৮</td><td>তানভীর আহমেদ</td><td>ছাত্র</td><td><span class="status-a">অনুপস্থিত ✗</span></td><td>পারিবারিক কারণ</td><td><div class="action-btns"><button class="act-btn" style="color:#1D9E75">উপস্থিত</button><button class="act-btn" style="color:#E24B4A">অনুপস্থিত</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-notice" class="page notice-page">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:700">নোটিশ বোর্ড</div>
+        <button style="background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);padding:8px 16px;font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:600;cursor:pointer">+ নতুন নোটিশ</button>
+      </div>
+      <div class="card">
+        <ul class="n-list">
+          <li class="n-item"><div class="n-color" style="background:#E24B4A"></div><div class="n-body"><div class="n-title">বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৫</div><div class="n-text">আগামী সোমবার, ২১ এপ্রিল বার্ষিক ক্রীড়া প্রতিযোগিতা অনুষ্ঠিত হবে। সকল শিক্ষার্থীকে সাদা স্কুল পোশাকে সকাল ৮টার মধ্যে মাঠে উপস্থিত থাকতে হবে।</div><div class="n-meta"><span class="chip chip-red" style="font-size:10px;padding:2px 8px">জরুরি</span><span class="n-date">১৫ এপ্রিল ২০২৫ — প্রধান শিক্ষক</span></div></div></li>
+          <li class="n-item"><div class="n-color" style="background:#1D9E75"></div><div class="n-body"><div class="n-title">বার্ষিক পরীক্ষার সময়সূচি প্রকাশ</div><div class="n-text">ষষ্ঠ থেকে দশম শ্রেণির বার্ষিক পরীক্ষার বিস্তারিত সময়সূচি প্রকাশিত হয়েছে। সংশ্লিষ্ট শ্রেণির শিক্ষার্থীরা নোটিশ বোর্ড থেকে সংগ্রহ করুন।</div><div class="n-meta"><span class="chip chip-green" style="font-size:10px;padding:2px 8px">সাধারণ</span><span class="n-date">১৩ এপ্রিল ২০২৫ — পরীক্ষা কমিটি</span></div></div></li>
+          <li class="n-item"><div class="n-color" style="background:#378ADD"></div><div class="n-body"><div class="n-title">অভিভাবক দিবস — ১৫ মে ২০২৫</div><div class="n-text">আগামী ১৫ মে শুক্রবার অভিভাবক দিবস পালিত হবে। সকল অভিভাবকদের সকাল ১০টায় বিদ্যালয় প্রাঙ্গণে উপস্থিত থাকার অনুরোধ করা হচ্ছে।</div><div class="n-meta"><span class="chip chip-blue" style="font-size:10px;padding:2px 8px">অনুষ্ঠান</span><span class="n-date">১০ এপ্রিল ২০২৫ — প্রশাসন</span></div></div></li>
+          <li class="n-item"><div class="n-color" style="background:#EF9F27"></div><div class="n-body"><div class="n-title">পহেলা বৈশাখ উদযাপন</div><div class="n-text">বাংলা নববর্ষ ১৪৩২ উপলক্ষে বিদ্যালয়ে সাংস্কৃতিক অনুষ্ঠানের আয়োজন করা হয়েছে। শিক্ষার্থীরা নিজ নিজ শ্রেণি শিক্ষকের সাথে যোগাযোগ করুন।</div><div class="n-meta"><span class="chip chip-amber" style="font-size:10px;padding:2px 8px">অনুষ্ঠান</span><span class="n-date">০৮ এপ্রিল ২০২৫ — সাংস্কৃতিক সম্পাদক</span></div></div></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const titles={dashboard:'ড্যাশবোর্ড',assign:'অ্যাসাইনমেন্ট',exams:'পরীক্ষার সময়সূচি',attend:'উপস্থিতির তথ্য',notice:'নোটিশ বোর্ড'};
+function navigate(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('page-title').textContent=titles[id]||'';
+}
+</script>
